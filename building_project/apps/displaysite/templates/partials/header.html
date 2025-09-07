@@ -1,0 +1,48 @@
+{% load static %}
+{% with images_dir='displaysite/images/' %}
+  <style>
+    .headerH {
+      background: #75a7df;
+      height: 100px; /* Задаем фиксированную высоту */
+    }
+  </style>
+  <div class="headerH">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">
+          <a href="http://localhost:8000/displaysite"><img src="/media/misc/logofinal.png" width="125px" alt="Логотип" /></a>
+        </div>
+        <nav>
+          <ul>
+            <li>
+              <a href="http://localhost:8000/displaysite/allproducts">Усі товари</a>
+            </li>
+            <li>
+              <a href="http://localhost:8000/displaysite/about">Про нас</a>
+            </li>
+            <li>
+              <a href="http://localhost:8000/displaysite/contacts">Контакти</a>
+            </li>
+            <li>
+              <a href="http://localhost:8000/displaysite/loyaltyprogram">Програма лояльності</a>
+            </li>
+            <li>
+              {% if user.username != '' %}
+                <a href="http://localhost:8000/displaysite/myaccount">Мій акаунт</a>
+              {% else %}
+                <a href="http://localhost:8000/displaysite/login">Увійти</a>
+                або
+                <a href="http://localhost:8000/displaysite/signup">Зареєструватися</a>
+              {% endif %}
+            </li>
+          </ul>
+        </nav>
+        {% if user.username != '' %}
+          <div>
+            <a href="http://localhost:8000/displaysite/cart"><img src="/media/misc/cart_icon.png" width="30px" height="30px" /></a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endwith %}
